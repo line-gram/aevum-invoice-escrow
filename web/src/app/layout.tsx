@@ -9,9 +9,10 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-inter-tight", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 
+// 站点元信息：更新为 Aevum Invoice Escrow 项目品牌与描述
 export const metadata: Metadata = {
-  title: { default: "Aevum Starter Kit", template: "%s · Aevum Starter Kit" },
-  description: "Build and test stablecoin payments on QDay Aevum testnet.",
+  title: { default: "Aevum Invoice Escrow", template: "%s · Aevum Invoice Escrow" },
+  description: "Stablecoin invoice escrow and payment demo on QDay Aevum testnet.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

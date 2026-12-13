@@ -14,7 +14,8 @@ const theme = darkTheme({ accentColor: "#0257FF", borderRadius: "medium" });
 function RainbowKit({ children }: { children: ReactNode }) {
   const { net } = useNetwork();
   return (
-    <RainbowKitProvider initialChain={net.chain} locale="en-US" theme={theme} appInfo={{ appName: "Aevum Starter Kit" }}>
+    // 钱包连接弹窗中的应用名称：与 Aevum Invoice Escrow 品牌保持一致
+    <RainbowKitProvider initialChain={net.chain} locale="en-US" theme={theme} appInfo={{ appName: "Aevum Invoice Escrow" }}>
       {children}
     </RainbowKitProvider>
   );
