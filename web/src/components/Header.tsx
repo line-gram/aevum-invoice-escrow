@@ -27,7 +27,8 @@ export function Header() {
         <div className="shell">
           <Link href="/" className="brand">
             <span className="brand-mark" aria-hidden="true" />
-            <span className="brand-name">Aevum Starter Kit</span>
+            {/* 顶部导航品牌名称：更新为 Aevum Invoice Escrow */}
+            <span className="brand-name">Aevum Invoice Escrow</span>
           </Link>
           <nav className="nav" aria-label="Main">
             {links.map((l) => {
