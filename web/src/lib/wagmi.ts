@@ -9,7 +9,8 @@ import type { Chain } from "viem";
 import { createConfig, http, type Transport } from "wagmi";
 import { networks, walletConnectProjectId } from "./env";
 
-const appName = "Aevum Starter Kit";
+// Wagmi / WalletConnect 应用名称：更新为 Aevum Invoice Escrow
+const appName = "Aevum Invoice Escrow";
 
 // With a WalletConnect project id: extension wallets + QR for mobile wallets.
 // Without one: any injected browser wallet (MetaMask, Rabby, …) still works.
