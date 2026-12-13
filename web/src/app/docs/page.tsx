@@ -114,9 +114,10 @@ export default function DocsPage() {
             <p>
               Five minutes, no funds needed. You need Node 22+, pnpm and Foundry (<code>foundryup</code>).
             </p>
+            {/* 克隆目录名与当前仓库名 aevum-invoice-escrow 保持一致 */}
             <Code>{`
 git clone --recursive ${repoUrl}.git
-cd aevum-starter-kit
+cd aevum-invoice-escrow
 make install          # Solidity libs + JS packages
 make check            # build, Shanghai opcode check, unit tests, fork tests
 `}</Code>
