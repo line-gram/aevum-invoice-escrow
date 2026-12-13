@@ -4,9 +4,9 @@
 #   merchant creates invoice -> buyer funds escrow -> merchant marks delivered
 #   -> buyer confirms receipt -> merchant gets paid.
 #
-# Usage:
+# Usage（用法说明，已修正脚本文件名；仅使用测试私钥，切勿传入真实资金私钥）:
 #   RPC_URL=http://127.0.0.1:8555 ESCROW=0x... MERCHANT_KEY=0x... BUYER_KEY=0x... \
-#   BUYER=0x... TUSD8=0x456569838f1d43009A91ebA4263147Afd7233483 ./demo.sh
+#   BUYER=0x... TUSD8=0x456569838f1d43009A91ebA4263147Afd7233483 ./demo-escrow.sh
 # All keys here are test-only. Never use a key that holds real funds.
 set -euo pipefail
 

@@ -1,10 +1,21 @@
 # Third-party notices
 
-Aevum Starter Kit is MIT licensed (see [LICENSE](LICENSE)). It builds on the open-source projects below.
-None of their code is copied into this repository: the Solidity libraries are git submodules that keep
-their own LICENSE files, and the JavaScript packages are installed from npm.
+Aevum Invoice Escrow is MIT licensed (see [LICENSE](LICENSE)). It is built on the
+[Aevum Starter Kit](https://github.com/qday-io/aevum-starter-kit) (MIT, © 2026 PQA Labs)
+and uses the open-source projects below.
 
-## Solidity libraries (`contracts/lib`, git submodules)
+The Solidity libraries under `contracts/lib/` are vendored directly in this repository
+(not git submodules) together with their original license files (`LICENSE`, `LICENSE-MIT`,
+`LICENSE-APACHE`). The JavaScript packages are installed from npm and are not copied into
+this repository.
+
+## Base template
+
+| Project | License | Source |
+|---|---|---|
+| Aevum Starter Kit (© 2026 PQA Labs) | MIT | https://github.com/qday-io/aevum-starter-kit |
+
+## Solidity libraries (`contracts/lib`, vendored)
 
 | Project | Version | License | Source |
 |---|---|---|---|

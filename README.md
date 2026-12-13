@@ -47,19 +47,20 @@ so a signature cannot be replayed for another invoice.
 
 ### Deployed on Aevum testnet (44005)
 
-Deployed 2026-12-10 from local commit `eb8c63d`.
+Deployed 2026-12-10 from commit [`eb8c63d`](https://github.com/line-gram/aevum-invoice-escrow/commit/eb8c63d) (deployment receipt archived in [`contracts/broadcast/DeployEscrow.s.sol/44005/run-latest.json`](contracts/broadcast/DeployEscrow.s.sol/44005/run-latest.json)).
 
 - **InvoiceEscrow:** [`0xEf96f1Bc743f9E8D6F20A0c1885cdD2DCE61c283`](https://explorer-test.qday.info/address/0xEf96f1Bc743f9E8D6F20A0c1885cdD2DCE61c283)
 - **Deploy tx:** [`0x08be06a77dad486673b28673f06f090269fa865570d4bc355959048500b7a1a7`](https://explorer-test.qday.info/tx/0x08be06a77dad486673b28673f06f090269fa865570d4bc355959048500b7a1a7), block 5346897, 1,263,141 gas at 1 gwei
-- **Merchant / arbiter:** `0xc391c0F8EF1F3Cf944a231Ec80B40adba9f5Ed4D` (test-only deploy wallet)
-- **Token:** real tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` (verified on-chain)
-- **Source commit:** `eb8c63d` (this repo — the commit the contract was deployed from)
+- **Merchant / arbiter:** [`0xc391c0F8EF1F3Cf944a231Ec80B40adba9f5Ed4D`](https://explorer-test.qday.info/address/0xc391c0F8EF1F3Cf944a231Ec80B40adba9f5Ed4D) (test-only deploy wallet; `DeployEscrow.s.sol` also supports setting a separate `ARBITER` env var)
+- **Token:** real tUSD8 [`0x456569838f1d43009A91ebA4263147Afd7233483`](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) (verified on-chain)
+- **Source commit:** [`eb8c63d`](https://github.com/line-gram/aevum-invoice-escrow/commit/eb8c63d) (this repo — the commit the contract was deployed from)
+- **Deployment broadcast:** [`contracts/broadcast/DeployEscrow.s.sol/44005/run-latest.json`](contracts/broadcast/DeployEscrow.s.sol/44005/run-latest.json)
 - **Explorer verification:** the explorer's verifier is not working yet, so the
-  contract address + exact source commit above are the verification path.
+  contract address + exact source commit + broadcast receipt above are the verification path.
 
 **Live testnet interaction:** invoice
 `0xc5605715f4606e69e7fd9036a070b143f908744369a1117b488bb414e6ecae02`
-created on-chain via
+created on-chain on [`0xEf96f1Bc743f9E8D6F20A0c1885cdD2DCE61c283`](https://explorer-test.qday.info/address/0xEf96f1Bc743f9E8D6F20A0c1885cdD2DCE61c283) via
 [`0x30ec98b7af83b5fe081a076f64310fdae676c073e68bc081bd7ed42612d6939d`](https://explorer-test.qday.info/tx/0x30ec98b7af83b5fe081a076f64310fdae676c073e68bc081bd7ed42612d6939d)
 (block 5348353, status 1). The full pay → deliver → confirm flow is
 demonstrated against the same contract on a local fork of Aevum in
@@ -92,7 +93,7 @@ make check            # build, Shanghai opcode check, unit tests, fork tests, ty
 make fork
 
 # terminal 2: deploy InvoiceEscrow and give yourself test money
-make deploy-escrow-fork                     # prints the escrow address
+make deploy-escrow-fork                     # prints the escrow address (pass ARBITER=0x... if demoing disputes locally)
 make deal TO=<your wallet address>          # 100 tUSD8 + 10 tQDAY, on the fork only
 
 # terminal 3: end-to-end demo (create -> fund -> deliver -> confirm -> merchant paid)
@@ -126,8 +127,8 @@ issue, or a committed file.
 ## Tests
 
 ```bash
-make test        # unit tests, local only (24 escrow + 11 checkout + fuzz)
-make test-fork   # the same flows against the REAL tUSD8 on a local fork of Aevum
+make test        # unit + fuzz tests, local only (24 escrow + 11 checkout, each incl. 1 fuzz)
+make test-fork   # 3 escrow + 3 checkout fork tests against the REAL tUSD8 on a local fork of Aevum
 ```
 
 - `contracts/test/InvoiceEscrow.t.sol` — happy path, claim after the dispute

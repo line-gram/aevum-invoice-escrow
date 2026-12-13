@@ -11,7 +11,12 @@ next-env.d.ts
 # foundry
 contracts/out/
 contracts/cache/
-# deployment logs (keep local runs out; `git add -f` the Aevum 44005 one if you want it in your repo)
-contracts/broadcast/
+# 部署广播日志：忽略本地（anvil/fork）广播记录，仅保留 Aevum 测试网 (44005) 的部署凭证
+contracts/broadcast/*
+!contracts/broadcast/DeployEscrow.s.sol/
+contracts/broadcast/DeployEscrow.s.sol/*
+!contracts/broadcast/DeployEscrow.s.sol/44005/
+contracts/broadcast/DeployEscrow.s.sol/44005/*
+!contracts/broadcast/DeployEscrow.s.sol/44005/run-latest.json
 
 .DS_Store
